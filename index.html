@@ -1,0 +1,483 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星巴梦之队 vs 皇家马德里 2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a111a;color:#ecf3f9;font:14px/1.6 system-ui,sans-serif;--g:#bbfa67;--m:#93a8bc;--b:#283747}main{max-width:1290px;margin:auto;padding:22px 3%}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding-bottom:20px}h1,h2,p{margin:0}h1{font-size:24px}h2{font-size:17px}small,.dim,details{color:var(--m);font-size:13px}b,strong,output{color:var(--g)}em{font:700 11px monospace;color:var(--g);letter-spacing:2px}section{background:#111d2a;border:1px solid var(--b);border-radius:16px;padding:18px;min-width:0}button,select{font:inherit;background:#1c2a39;color:white;border:1px solid #364858;padding:8px 12px;border-radius:8px;cursor:pointer}button:hover,select:hover{border-color:var(--g)}.hot{background:var(--g);color:#101923;font-weight:750;border-color:transparent}.grid{display:grid;grid-template-columns:1.9fr 1fr;gap:14px;margin-bottom:14px}canvas{width:100%;display:block}#field{margin:12px 0;border-radius:10px;aspect-ratio:1320/857}#radar{max-width:400px;margin:auto;aspect-ratio:1.32}input{accent-color:var(--g);width:100%;cursor:pointer;margin:8px 0}#sliders{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}#sliders label{font-size:13px}output{float:right;font-family:monospace}hr{border:0;border-bottom:1px solid var(--b);margin:14px 0}#score{font:bold 23px monospace}.bar{display:flex;height:8px;overflow:hidden;border-radius:5px;margin:12px 0}.bar i{background:var(--g)}.bar i+i{background:#7891a9}.bar i+i+i{background:#ff8d77}.stats{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:15px 0}.stats strong{display:block;font:700 23px monospace}table{width:100%;border-collapse:collapse;text-align:right;font-size:13px}td,th{padding:8px 2px;border-bottom:1px solid var(--b)}td:first-child,th:first-child{text-align:left}th{color:var(--m);font-weight:400}tr[data-j]{cursor:pointer}tr[data-j]:hover{background:#263747}summary{cursor:pointer}#log{max-height:155px;overflow:auto;margin-top:10px}#log button{width:100%;text-align:left;font-size:13px;margin:2px 0}#log .on{border-color:var(--g)}#note{line-height:1.85}#event{margin:8px 0;min-height:24px}#seek{margin:0}#route{max-width:100%}.pink{color:white}a{color:#a9cfff}#squad{margin:10px 0 14px;padding:10px 16px}#lineup{line-height:2}header nav{flex-wrap:wrap}nav{justify-content:flex-start}#run{margin-left:auto}button{touch-action:manipulation}@media(max-width:850px){.grid{grid-template-columns:1fr}section{padding:12px}main{padding:14px 2%}button,select{padding:7px;font-size:13px}h1{font-size:21px}nav{gap:5px}#score{font-size:18px}#event{font-size:12px}td,th{font-size:12px}}
+
+#field{margin:6px 0 9px} .legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#c9d9e4;font-size:13px;margin:5px 0 12px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend label{margin-left:auto;cursor:pointer}.legend input{width:auto;vertical-align:middle;margin:0 4px}
+#replay:disabled{opacity:.48;cursor:default}#replay.active{color:#ffb19c;border-color:#ff896a}
+#event{min-height:28px}#log .goal{color:#ffce89}
+@media(max-width:480px){.legend{gap:8px;font-size:12px}}
+.watch{background:#0b1721;padding:7px 9px;border-radius:8px;gap:5px;font-size:13px}.watch select{font-size:13px;padding:5px;max-width:51%}#velocity{font:600 14px monospace}#field{cursor:crosshair;touch-action:manipulation}#event{line-height:1.8}.legend{margin-top:10px}
+select{appearance:none;-webkit-appearance:none}summary{list-style:none}summary::-webkit-details-marker{display:none}
+summary:before{content:"＋ ";color:var(--g)}details[open]>summary:before{content:"− "}
+#baggioWatch,#solo{font-size:13px;color:var(--g);padding:6px 10px}.legend .ind{color:#ff928b}
+
+.broadcast{background:#0a1723;border:1px solid #314357;border-radius:10px;padding:10px 12px;margin:9px 0}
+.broadcast button{color:var(--g);border-color:#577647;padding:5px 10px;font-weight:600;font-size:13px}
+.broadcast button[aria-pressed=false]{color:var(--m);border-color:#35445a}
+.broadcast label{display:flex;align-items:center;gap:8px;font-size:12px;color:#b4c7da}
+#volume,#standsVolume{width:clamp(62px,7vw,100px);margin:0;accent-color:var(--g)}.soundGroup{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.broadcast>.row{gap:8px}.broadcast .soundGroup{flex-grow:1;justify-content:space-between}#standsToggle[aria-pressed=true]{color:#a3dbff;border-color:#44728f}#lineEN{line-height:1.35;font-size:15px;min-height:21px;color:#f4f7fc;margin-top:7px}
+#meter{display:inline-flex;gap:3px;align-items:center;height:18px;margin-right:auto}
+#meter i{background:#51657a;height:4px;width:3px;border-radius:3px}
+#meter.live i{background:var(--g);animation:speak .53s ease-in-out infinite alternate}
+#meter i:nth-child(2n){animation-delay:-.29s}#meter i:nth-child(3n){animation-delay:-.44s}
+@keyframes speak{to{height:17px}}
+@media(prefers-reduced-motion:reduce){#meter.live i{animation:none;height:11px}}
+
+.grid>section:first-child>.row:first-child{min-height:38px}#choice{display:flex;align-items:center;flex-wrap:wrap;gap:3px 12px;padding:7px 10px;background:#0a1822;border-left:3px solid #83dbdb;border-radius:4px;font-size:13px;min-height:42px}
+#choice strong{color:#8ee5e8}#choice span{color:#cbdce9}
+#profile{display:grid;grid-template-columns:1fr 1fr;gap:8px 15px;margin:10px 0}
+#profile div{display:grid;grid-template-columns:auto 1fr 20px;align-items:center;gap:7px;font-size:12px;color:#d6e4ee}
+#profile i{height:5px;border-radius:5px;background:#263949;overflow:hidden}
+#profile u{height:100%;display:block;background:#86dcd6;border-radius:5px}
+#profile b{color:#dbf5f9;text-align:right;font:600 13px monospace}
+#profileTag{font-size:13px;color:#a8c1d4}#profileTitle{font-size:15px}
+.practice{border-top:1px solid #2d4051;border-bottom:1px solid #2d4051;padding:9px 0;margin-bottom:10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.practice button,.practice select{font-size:13px;padding:6px 9px}
+.practice button{color:var(--g);border-color:#536f4a}
+.practice button.active{background:#c3f887;color:#132329}
+.practice select{max-width:100%}#totals{color:#9ebacb;font-size:12px;margin-top:6px}
+@media(max-width:600px){#choice{font-size:12px}#choice span{flex-basis:100%}.practice{gap:5px}.practice button,.practice select{font-size:12px;padding:5px 7px}}
+</style><link rel="stylesheet" href="report.css?v=11"><link rel="preload" href="commentary.mp3?v=9" as="fetch" crossorigin><main>
+<header><div><em>SIMBA  /  TACTICS LAB</em><h1>星巴梦之队 vs 皇家马德里 2026</h1><small>马佐拉执教　｜　4-2-3-1　｜　快速反击　｜　22 人自主决策</small></div><nav><select id="xi" aria-label="皇马首发"><option>12 月 20 日 · 贝林厄姆首发</option><option>12 月 2 日 · 维尼修斯首发</option></select><select id="opp" aria-label="对手"><option>皇马 · 高位压迫 4-3-3</option><option>皇马 · 均衡防守 4-4-2</option><option>皇马 · 低位密防 5-4-1</option></select><button class="hot" id="again">模拟新比赛</button></nav></header>
+<section id="squad"><div class="row"><strong id="fixture"></strong><a id="source" target="_blank" rel="noopener">皇马官方首发</a></div><div id="lineup"></div><small>首发与号码来自官方名单。阵型、攻防路径与能力系数为模拟假设，可自由切换皇马打法。</small></section><div class="grid"><section><div class="row"><span><b>● 星巴</b>　<span id="score"></span>　<span class="pink">皇马 ●</span></span><small id="clock"></small><button class="hot" id="startTrial" style="font-size:13px;padding:4px 9px" hidden>开始训练</button></div>
+<canvas style="scroll-margin-top:60px" id="field" width="1320" height="857" aria-label="双方阵型、带球过人和防守回放"></canvas>
+<div id="choice"><strong id="think"></strong><span id="reason"></span></div>
+<div class="broadcast"><div class="row"><div class="soundGroup"><button id="voiceSwitch" aria-pressed="true">英语解说 · 开</button><span id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><label>解说音量<input id="volume" type="range" min="0" max="100" value="86"></label></div><div class="soundGroup"><button id="standsToggle" aria-pressed="true">看台声 · 开</button><label>球迷音量<input id="standsVolume" type="range" min="0" max="100" value="56"></label></div></div><div id="lineEN" lang="en">英语现场解说 · 点击播放收听</div></div>
+<div class="row watch"><select id="watch" aria-label="跟踪球员"></select><span id="intent"></span><b id="velocity"></b></div>
+<div class="legend"><button id="baggioWatch">跟踪巴乔</button><button id="solo">一对一过人</button><span class="ind">红圈两闪 · 防守成功</span><label><input type="checkbox" id="autoReplay" checked>进球自动慢放</label></div>
+<div class="practice"><small>终结训练</small><select aria-label="选择训练球员" id="finisher"></select><button id="round">单刀对门将</button><button id="range">远射演练</button><button id="headers">传中争顶</button><button id="reshuffle">换一组</button><button id="full">返回全场</button></div>
+<div class="row"><select id="route" aria-label="选择演练路线"></select><small>点击球员查看跑位 · 星巴向右攻</small></div>
+<div id="event"></div><input type="range" id="seek" min="0" value="0" aria-label="回放进度">
+<nav><button id="play" class="hot">播放</button><button id="prev">上一回合</button><button id="next">下一回合</button><select id="speed" aria-label="回放速度"><option>0.5×</option><option>0.75×</option><option selected>1× 实时</option><option>2×</option><option>5×</option></select><button id="replay" disabled>重看进球</button><button id="run">看终场</button><button id="reportLink" class="hot" hidden>赛后报告</button></nav>
+<div id="totals"></div><div class="practice" id="airClips" style="display:none"></div><details><summary id="summary"></summary><div id="log"></div></details></section>
+<section><div class="row"><h2>战术雷达 <small>批量估算</small></h2><button id="reset">还原指令</button></div><canvas id="radar" width="660" height="500" aria-label="六维战术结果对比"></canvas><div class="row"><b>━ 当前方案</b><small style="color:#84baff">━ 原始指令</small><small>越外越好</small></div><hr>
+<div id="sliders"></div><hr><div class="dim">托尼 · 近点抢头球，贝尔在远侧包抄<br>巴乔 © 积极前插 · 单刀偏好过门将 · 免防守<br>主罚前场任意球与点球<br>巴雷西 Ⓥ 指挥防线 · 皮尔洛优先直塞</div><hr>
+<div class="row"><strong id="profileTitle"></strong><span id="profileTag"></span></div>
+<div id="profile"></div><small>属性为模拟设定，满分 100。点击球员可锁定查看。</small></section></div>
+<section id="postMatch" hidden aria-label="赛后报告"></section>
+<div class="grid"><section><div class="row"><h2>战术推演 · 独立概率模型</h2><small>同一皇马 · 5,000 场 × 2 组</small></div><div id="stats"></div><p id="note"></p><hr><h2>同一套皇马首发 · 三种战术</h2><div id="compare"></div></section>
+<section><h2>进攻路线效率</h2><small>点击单练 · 表内数据来自批量估算</small><div id="eff"></div><p class="dim">每百次进球按该路线全部进攻计算，包含被断的回合。</p></section></div>
+<section><details><summary>模型假设、雷达刻度与使用边界</summary><p id="help"></p></details></section></main>
+<script src="report.js?v=12"></script><script src="clips.js?v=9"></script><script src="stands.js?v=9"></script><script src="booth.js?v=12"></script><script src="engine.js?v=12"></script><script>
+const $=id=>document.getElementById(id),names=['布冯','马尔蒂尼','范戴克','巴雷西','图拉姆','皮尔洛','坎特','贝尔','巴乔','奥利塞','托尼'],num=[1,3,4,6,15,21,13,11,10,7,9],titles=['左路闪击','巴乔分边','中路直塞','支点回做','右路传中','巴乔突进','前场任意球','点球'],def=[95,98,40,20,75,15],labels=['直塞频率','反击速度','防线高度','边卫前插','进攻宽度','前场逼抢'],fmt=x=>x.toFixed(2),pct=x=>(100*x).toFixed(1)+'%',cl=x=>Math.max(.01,Math.min(.99,x));
+$('sliders').innerHTML=labels.map((l,i)=>'<label>'+l+'<output>'+def[i]+'</output><input type="range" min="0" max="100" value="'+def[i]+'"></label>').join('');
+const inputs=[...document.querySelectorAll('#sliders input')];$('route').innerHTML=['全场 · 60 次关键进攻',...titles,'一对一过人','单刀对门将','远射演练','传中争顶'].map(x=>'<option>'+x+'</option>').join('');
+let alt=0,rm=[],rn=[];
+const finishers=[8,7,9,10,5,6,1,2,3,4,21,20,19,18,12,16,17,13,14,15];
+const striker=()=>finishers[$('finisher').selectedIndex]??8;
+function madrid(){
+alt=$('xi').selectedIndex;
+rm=['库尔图瓦','巴尔韦德','吕迪格',alt?'赫伊森':'科纳特','库库雷利亚','楚阿梅尼','卡马文加','迪奥曼德','居莱尔',alt?'维尼修斯':'贝林厄姆','姆巴佩'];
+rn=[1,8,22,alt?4:16,17,14,6,25,15,alt?7:5,10];
+$('fixture').textContent=alt?'皇马首发 · 2026.12.02 对皇家社会':'皇马首发 · 2026.12.20 对拉科鲁尼亚';
+$('source').href='https://www.realmadrid.com/en-US/news/football/first-team/latest-news/'+(alt?'once-inicial-del-real-madrid-frente-a-la-real-sociedad-02-12-2026':'once-inicial-del-real-madrid-ante-el-deportivo-20-12-2026');
+const fIndex=$('finisher').selectedIndex;
+$('finisher').innerHTML=finishers.map(n=>'<option>'+(n<11?'星巴':'皇马')+' · '+nameOf(n)+'</option>').join('');
+$('finisher').selectedIndex=Math.max(0,fIndex);
+$('lineup').textContent=[0,1,2,3,4,5,6,8,7,9,10].map(i=>rn[i]+' '+rm[i]).join('　')
+}
+$('xi').onchange=()=>{madrid();update()};madrid();
+let seed=4231,o=0,v=def,events=[],t=0,playing=false,last=0;
+function rng(n){return ()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)}
+function config(V,O){
+let [d,s,h,f,w,p]=V.map(x=>x/100),space=[1,.5,0][O],wide=[.2,.52,1][O],q=d*space+s*space,loss=.09*d+.08*s+.06*space-.04*f,open=.09*h+.085*f+.08*p+.045*space;
+let weights=[.5+w+s*space,.85+.3*w,.4+1.35*d,.65+.3*space,.35+w+f,.69+.4*d,.38,.085],sum=weights.reduce((a,b)=>a+b);
+let shot=[.39+.11*q+.07*w,.44+.07*s+.05*f,.53+.12*q-.13*wide,.36+.05*space,.37+.11*w+.12*f,.45+.08*q-.06*wide,1,1].map((x,i)=>i>5?1:cl(x-loss+.06*p-.05*p*p));
+let goal=[.135+.055*space*s,.126+.04*w,.14+.064*space*d,.143,.113+.042*wide,.121+.047*space,.086,.76];
+for(let i=0;i<6;i++){goal[i]*=.94;shot[i]*=i===2||i===3?(alt?.96:.91):.98}
+return {V,O,weights,sum,shot,goal,own:.48+.09*h+.06*p-.065*space+.045*wide,os:.275+open-.08*p-.05*h,og:.112+.052*h+.023*f+.027*p+.017*space,turn:.135+.11*d+.105*s+.075*space-.05*f,back:.044+.057*h+.043*f}}
+function game(c,R,A){
+let a=0,b=0,back=false;
+for(let k=0;k<60;k++){
+let u=R(),r=R()*c.sum,z=R(),y=R(),x=R(),m=R(),j=0;while(j<7&&r>c.weights[j])r-=c.weights[j++];
+let own=u<c.own-(back?.18:0);
+const channel=m<.36?0:m<.72?1:2;
+let sh=own?c.shot[j]:c.os+(channel===0?(alt?.047:.017):channel===1?.026:.007)+(back?c.back:0),g=own?c.goal[j]:c.og+(channel===0&&alt?.023*c.V[3]/100:channel===1?.022*c.V[2]/100:.008)+(back?.027:0),shot=z<sh,goal=shot&&y<g,cut=!shot&&z<sh+(own&&j<6?c.turn:.20);
+back=own&&cut;
+if(goal)own?a++:b++;
+if(A){if(own){A.n++;A.att[j]++;A.sh+=+shot;A.c+=+cut;A.s[j]+=+shot;A.g[j]+=+goal;if(j<6){A.fl+=+shot;A.fn++}}else{A.on++;A.osh+=+shot}}
+}if(A){A.a+=a;A.b+=b;A.win+=+(a>b);A.draw+=+(a===b);let key=a+'–'+b;A.hist[key]=(A.hist[key]||0)+1}}
+function batch(V,O){let c=config(V,O),R=rng(seed),arr=()=>Array(8).fill(0),A={n:0,sh:0,on:0,osh:0,c:0,fl:0,fn:0,a:0,b:0,win:0,draw:0,att:arr(),s:arr(),g:arr(),hist:{}};
+for(let i=0;i<5000;i++)game(c,R,A);
+A.rad=[A.sh/5000/18,A.a/A.sh/.25,1-A.c/A.n,1-A.osh/A.on,1-A.b/A.osh,A.fl/A.fn/.65].map(x=>Math.min(1,x));return A}
+function radar(a,b){let g=$('radar').getContext('2d');g.clearRect(0,0,660,500);function poly(vals,line,fill){g.beginPath();vals.forEach((r,i)=>g.lineTo(330+163*r*Math.sin(i*Math.PI/3),250-163*r*Math.cos(i*Math.PI/3)));g.closePath();g.strokeStyle=line;g.fillStyle=fill;g.fill();g.stroke()}
+g.lineWidth=2;for(let i=1;i<=5;i++)poly(Array(6).fill(i/5),'#34485a','transparent');
+g.lineWidth=4;poly(a.rad,'#bbfa67','#bbfa6729');g.lineWidth=2;poly(b.rad,'#80baff','transparent');g.textAlign='center';['射门量','射门转化','控球安全','限制射门','扑防效果','运动战威胁'].forEach((l,i)=>{let x=330+236*Math.sin(i*Math.PI/3),y=250-208*Math.cos(i*Math.PI/3);g.font='24px sans-serif';g.fillStyle='#cddbe7';g.fillText(l,x,y-4);g.fillStyle='#bbfa67';g.font='bold 26px monospace';g.fillText(Math.round(a.rad[i]*100),x,y+25)})}
+function update(){o=$('opp').selectedIndex;v=inputs.map(e=>+e.value);let all=[0,1,2].map(i=>batch(v,i)),a=all[o],b=batch(def,o),W=a.win/5000,D=a.draw/5000,L=1-W-D,diff=(a.win-b.win)/50;
+radar(a,b);$('stats').innerHTML='<div class="bar"><i style="width:'+W*100+'%"></i><i style="width:'+D*100+'%"></i><i style="width:'+L*100+'%"></i></div><div class="row"><b>胜 '+pct(W)+'</b><span>平 '+pct(D)+'</span><span class="pink">负 '+pct(L)+'</span></div><div class="stats">'+['场均进球','场均失球','场均射门','最常见比分'].map((l,i)=>'<div><small>'+l+'</small><strong>'+[fmt(a.a/5000),fmt(a.b/5000),fmt(a.sh/5000),Object.keys(a.hist).sort((x,y)=>a.hist[y]-a.hist[x])[0]][i]+'</strong></div>').join('')+'</div>';
+let best=[0,1,2,3,4,5].sort((i,j)=>a.g[j]/a.att[j]-a.g[i]/a.att[i])[0];
+$('note').innerHTML='运动战首选 <b>'+titles[best]+'</b>，每百次发起约进 '+(100*a.g[best]/a.att[best]).toFixed(1)+' 球。'+['高位防线身后有空间，优先观察贝尔的启动。','对手中路紧凑，比较巴乔分边与直接直塞的效率。','对手回收时可尝试增加宽度，观察传中收益能否抵消边卫前插的风险。'][o]+'<br>相对原始指令，胜率变化 <b>'+(diff>0?'+':'')+diff.toFixed(2)+' 个百分点</b>，场均失球由 '+fmt(b.b/5000)+' 变为 '+fmt(a.b/5000)+'。';
+$('compare').innerHTML='<table><tr><th>皇马打法</th><th>胜率</th><th>场均进球</th><th>场均失球</th></tr>'+all.map((x,i)=>'<tr style="color:'+(i===o?'#bbfa67':'inherit')+'"><td>'+['高位压迫','均衡防守','低位密防'][i]+'</td><td>'+pct(x.win/5000)+'</td><td>'+fmt(x.a/5000)+'</td><td>'+fmt(x.b/5000)+'</td></tr>').join('')+'</table>';
+$('eff').innerHTML='<table><tr><th>路线</th><th>发起</th><th>射门率</th><th>百次进球</th></tr>'+titles.map((l,i)=>'<tr data-j="'+i+'"><td>'+(i===best?'<b>'+l+' ★</b>':l)+'</td><td>'+a.att[i]+'</td><td>'+pct(a.s[i]/a.att[i])+'</td><td>'+fmt(100*a.g[i]/a.att[i])+'</td></tr>').join('')+'</table>';document.querySelectorAll('[data-j]').forEach(e=>e.onclick=()=>{$('route').selectedIndex=+e.dataset.j+1;rebuild();$('field').scrollIntoView({block:'center'});play(true)});rebuild()}
+const result=e=>e.kicks.at(-1)?.clearance!=null?nameOf(e.defender)+' · 头球解围':e.kicks.at(-1)?.claim!=null?nameOf(e.defender)+' · 摘下传中':e.defender===null?(e.result==='射偏'&&e.kicks.at(-1)?.high?'射高':e.result):nameOf(e.defender)+' · '+({'传球被断':'拦截','射门被封堵':'封堵','射门被扑':'扑救','抢断':'抢断'}[e.result]||e.result),tag=e=>e.trial?(e.trial===1?'单刀对门将':e.trial===3?'传中争顶':'远射演练'):e.practice?'一对一过人':e.own?titles[e.j]:['皇马左路','皇马中路','皇马右路'][e.channel];
+let replay=null, displayKey='';
+const endRatio=e=>e.end/e.seconds;
+function duration(e){return e.seconds*1000}
+const watch=$('watch');
+let rendered=[];
+function nameOf(n){return n<11?names[n]:rm[n-11]}
+function roster(){
+ const index=watch.selectedIndex;
+ watch.innerHTML='<option>跟随持球人</option>'+Array.from({length:22},(_,n)=>'<option>'+(n<11?'星巴 ':'皇马 ')+(n<11?num[n]:rn[n-11])+' · '+nameOf(n)+'</option>').join('');
+ watch.selectedIndex=Math.max(0,index)
+}
+watch.onchange=()=>draw();
+$('baggioWatch').onclick=()=>{watch.selectedIndex=watch.selectedIndex===9?0:9;draw()};
+$('field').onclick=ev=>{
+ let rect=$('field').getBoundingClientRect(),x=(ev.clientX-rect.left)*1320/rect.width-60,y=(ev.clientY-rect.top)*800/rect.height-40;
+ let d=43,sel=-1;
+ rendered.forEach(([a,b],i)=>{let r=Math.hypot(a-x,b-y);if(r<d){d=r;sel=i}});
+ watch.selectedIndex=sel+1;draw()
+}
+let trialOffset=0,chosenFinisher=false;
+function drill9(mode){
+ $('route').selectedIndex=mode;watch.selectedIndex=0;rebuild();$('field').scrollIntoView?.({block:'center'});play(true)
+}
+$('round').onclick=()=>drill9(10);$('range').onclick=()=>drill9(11);
+$('headers').onclick=()=>{
+ if(!chosenFinisher)$('finisher').selectedIndex=finishers.indexOf(10);
+ drill9(12)
+};
+$('reshuffle').onclick=()=>{trialOffset+=13037;drill9($('route').selectedIndex)};
+$('full').onclick=()=>drill9(0);
+$('finisher').onchange=()=>{chosenFinisher=true;if($('route').selectedIndex>=10)drill9($('route').selectedIndex)};
+function highlightMatch(force){
+ const matchSeed=seed+(force>=9?trialOffset:0),c=config(v,o),pick=rng(matchSeed),n=force<0?60:10;
+ let a=0,b=0,stolen=false,previous=false;
+ for(let k=0;k<n;k++){
+  const own=force>=9?striker()<11:force>=0||pick()<c.own+(stolen?(previous?-.16:.16):0);
+  let roll=pick()*c.sum,j=0;
+  while(j<7&&roll>c.weights[j])roll-=c.weights[j++];
+  if(force>=0)j=force;
+  const init={own,j,margin:own?a-b:b-a,side:pick()<.5?-1:1,channel:Math.floor(pick()*3),min:Math.floor(k*1.5+pick()*1.48)+1};
+  if(force===8)Object.assign(init,{practice:true,attacker:7+k%3,j:[0,5,4][k%3]});
+  if(force>=9)Object.assign(init,{trial:force-8,attacker:striker()%11,j:5,channel:1,min:1,margin:0});
+  if(force===11)init.side=k%2?1:-1;
+  const e=pitchAI.simulate(init,rng(matchSeed+1249*(k+1)),v,o,alt);
+  if(e.goal)own?a++:b++;
+  e.a=a;e.b=b;events.push(e);previous=own;stolen=e.result==='传球被断'||e.result==='抢断'
+ }
+}
+$('solo').onclick=()=>{$('route').selectedIndex=9;watch.selectedIndex=0;rebuild();play(true)};
+function recentGoal(){
+ for(let i=Math.min(events.length-1,Math.floor(t));i>=0;i--)if(events[i].goal&&t>=i+endRatio(events[i]))return i;
+ return -1
+}
+function enterReplay(k,automatic){
+ if(k<0)return;
+ const e=events[k];
+ replay={k,u:Math.max(0,e.end-5.2)/e.seconds,automatic,resume:playing};
+ play(true);draw()
+}
+function exitReplay(){
+ if(!replay)return;
+ if(replay.u<endRatio(events[replay.k]))booth.stop();
+ let {k,resume,automatic}=replay;
+ replay=null; play(resume); jump(automatic?k+1:t)
+}
+$('replay').onclick=()=>replay?exitReplay():enterReplay(recentGoal(),false);
+$('log').onclick=ev=>{
+ const btn=ev.target.closest('[data-i]');if(!btn)return;
+ let k=+btn.dataset.i;booth.reset();play(false);jump(k);play(true)
+};
+$('startTrial').onclick=()=>{if(t>=events.length){booth.reset(true);t=0}play(true)};
+function play(p){$('startTrial').hidden=p||$('route').selectedIndex===0;if(p)booth.resume();else booth.stop();playing=p;$('play').textContent=p?'Ⅱ 暂停':'播放'}
+const shotLabel=f=>f.style+' · '+f.range.toFixed(1)+' 米';
+function recap(e){
+ const move=e.moves.find(m=>m.keeper);
+ return (move?(move.beaten?' · 晃过门将':' · 尝试过门将'):e.moves.some(m=>m.beaten)?' · 过人成功':'')+(e.shot?' · '+shotLabel(e.kicks.at(-1)):'')
+}
+let completed=null,reviewIndex=null;
+function headerClips(){
+ const box=$('airClips'),training=$('route').selectedIndex===12;
+ const clips=events.map((e,i)=>e.kicks.at(-1)?.style==='抢点头球'
+  ?'<button data-header="'+i+'">'+(training?'第 '+(i+1)+' 次':e.min+'′')+' · '+nameOf((e.own?0:11)+e.path.at(-1))+'</button>':'').join('');
+ box.style.display=clips&&(training||t>=events.length)?'flex':'none';
+ box.innerHTML='<small>头球回看</small>'+clips
+}
+$('airClips').onclick=ev=>{
+ const b=ev.target.closest('[data-header]');if(!b)return;
+ const i=+b.dataset.header;booth.reset();play(false);jump(i);reviewIndex=i;play(true);
+ $('field').scrollIntoView?.({block:'center'})
+};
+function showReport(){
+ if($('route').selectedIndex!==0||t<events.length)return;
+ if(!completed){
+  completed=postMatch.collect(events,[...names,...rm],[...num,...rn],alt);
+  $('postMatch').innerHTML=postMatch.render(completed);
+  $('postMatch').hidden=false;
+  $('reportLink').hidden=false
+ }
+ headerClips();$('postMatch').scrollIntoView?.({block:'start'})
+}
+$('reportLink').onclick=()=>{play(false);$('postMatch').scrollIntoView?.({block:'start'})};
+$('postMatch').onclick=event=>{
+ const btn=event.target.closest('button');
+ if(!btn||!completed)return;
+ const cmd=btn.dataset.report;
+ if(cmd==='download'){
+  const file=new Blob([postMatch.csv(completed)],{type:'text/csv;charset=utf-8'});
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(file);
+  link.download='星巴梦之队_皇家马德里_赛后报告_'+seed+'.csv';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),15000);return
+ }
+ if(cmd==='top'){$('postMatch').scrollIntoView({block:'start'});return}
+ if(btn.dataset.clip!==undefined){
+  const i=Number(btn.dataset.clip);
+  booth.reset();play(false);jump(i);reviewIndex=i;play(true)
+ }
+ $('field').scrollIntoView?.({block:'center'})
+};
+function rebuild(){
+ completed=null;reviewIndex=null;$('postMatch').hidden=true;$('reportLink').hidden=true;
+ $('postMatch').innerHTML='';
+ $('run').textContent=$('route').selectedIndex===0?'看终场与评分':'看终场';
+ for(const [id,mode] of [['round',10],['range',11],['headers',12]])$(id).classList.toggle('active',$('route').selectedIndex===mode);
+ $('reshuffle').hidden=$('route').selectedIndex<10;
+ $('full').hidden=$('route').selectedIndex===0;
+booth.reset(true);displayKey="";play(false);events=[];let j=$('route').selectedIndex-1;roster();highlightMatch(j);$('seek').max=events.length*100;$('summary').textContent=(j<0?'AI 演练 · 60 次关键进攻':'专项 10 次 · 仅统计本次训练')+'　点击展开事件记录';$('log').innerHTML=events.map((e,i)=>'<button class="'+(e.goal?'goal':'')+'" data-i="'+i+'">'+(j<0?e.min+'′':'第 '+(i+1)+' 次')+'　'+tag(e)+' · '+e.path.map(i=>e.own?names[i]:rm[i]).join(' · ')+recap(e)+' · '+result(e)+'　'+e.a+'–'+e.b+'</button>').join('');jump(0);headerClips()}
+function jump(n){
+ if(reviewIndex!==null&&playing&&n>=reviewIndex+1){
+  n=reviewIndex+.99999;reviewIndex=null;play(false)
+ }else if(reviewIndex!==null&&Math.floor(n)!==reviewIndex)reviewIndex=null;
+ replay=null;t=Math.max(0,Math.min(n,events.length));if(t>=events.length){
+ const natural=playing;
+ playing=false;$('play').textContent='播放';$('startTrial').hidden=$('route').selectedIndex===0;
+ stadium.stop();if(natural)booth.finish(events.at(-1),$('route').selectedIndex>0)
+ }draw();if(t>=events.length&&!completed)showReport()}
+let shown='';
+function feedback(e,fr,focus,move,passed,done,second,current){
+ const id=focus+'-'+alt;
+ if(shown!==id){
+  shown=id;
+  const card=pitchAI.profile(focus,alt),goalie=focus%11===0;
+  $('profileTitle').textContent=nameOf(focus)+' · '+(goalie?'门将属性':'球员属性');
+  $('profileTag').textContent=card.style;
+  const attributes=goalie?{rush:'出击',read:'预判',reflex:'反应',reach:'扑救范围'}:{finish:'射术',range:'远射',bend:'弧线',head:'头球',touch:'控球',round:'过门将倾向',vision:'视野',defend:'防守'};
+  $('profile').innerHTML=Object.entries(attributes).map(([key,title])=>'<div>'+title+'<i><u style="width:'+card[key]+'%"></u></i><b>'+card[key]+'</b></div>').join('')
+ }
+ const f=e.kicks[fr.flight],n=e.notes[fr.thought],actor=nameOf(fr.who),gk=nameOf(e.own?11:0);
+ let action,reason;
+ if(f?.shot){
+  action=shotLabel(f);
+  reason=(done?result(e)+'　':'')+(n?.why||'')+' · 初速 '+Math.round(f.speed*3.6)+' km/h'
+ }else if(f?.cross){
+  action='传中找'+nameOf((e.own?0:11)+f.to);
+  reason=done?result(e):'抢占落点 · '+nameOf(f.marker)+'跟防'
+ }else if(move?.keeper){
+  action=passed?'晃过'+gk:second-move.at<.3?'假射':second-move.at<1.15?'横拨变向':'加速绕行';
+  reason=done?result(e):passed?'已越过门将，仍控制着球':gk+(fr.state[move.marker*4+3]===26?'向假动作一侧移动':'封堵突破线路')
+ }else if(n&&n.who===fr.who&&second-n.at<2.25){
+  action=n.action;reason=n.why
+ }else if(f){
+  action=(f.lob&&f.apex>3?'高空长传':f.lob?'挑传':f.apex>0?'长传':'传球')+'找'+nameOf((e.own?0:11)+f.to);
+  reason=done?result(e):'接应距离 '+Math.hypot(f.sx-f.x,f.sy-f.y).toFixed(1)+' 米'
+ }else if(move){action=passed?'突破成功':'尝试过人';reason='面对'+nameOf(move.marker)}
+ else{
+  action=pitchAI.roles[fr.state[4*fr.who+3]];
+  const keeperX=fr.state[e.own?44:0];
+  reason=done?result(e):'距球门 '+Math.hypot((e.own?105:0)-fr.state[88],fr.state[89]-34).toFixed(1)+' 米　'+gk+'离门线 '+(e.own?105-keeperX:keeperX).toFixed(1)+' 米'
+ }
+ $('think').textContent=actor+' · '+action;$('reason').textContent=reason;
+ const finished=events.slice(0,current+(t>=current+endRatio(events[current])?1:0));
+ const duels=finished.flatMap(x=>x.moves).filter(m=>m.keeper);
+ $('totals').textContent='已完成 '+finished.length+' 回合　射门 '+finished.filter(e=>e.shot).length+'　头球攻门 '+finished.filter(e=>e.kicks.at(-1)?.style==='抢点头球').length+'　头球进球 '+finished.filter(e=>e.goal&&e.kicks.at(-1)?.style==='抢点头球').length+'　远射 '+finished.filter(e=>e.shot&&e.kicks.at(-1).range>=23&&!(e.own&&e.j>=6)).length+'　过门将成功 / 尝试 '+duels.filter(m=>m.beaten).length+' / '+duels.length
+}
+// Use the same interpolated height in live play, seeking and slow-motion replays.
+function ballView(fr,nxt,alpha,after){
+ const h=Math.max(0,fr.z+(nxt.z-fr.z)*alpha);
+ const settle=Math.min(1,Math.max(0,after)/.32);
+ const z=h*(1-settle*settle*(3-2*settle));
+ const t=Math.min(1,z/6);
+ return {scale:1+t*(1.12-.32*t),lift:44*t,shadow:1-.53*t}
+}
+function draw(){
+let k=replay?replay.k:Math.min(Math.floor(t),events.length-1),e=events[k],u=replay?replay.u:t-k,done=u>=endRatio(e),drill=$('route').selectedIndex>0,idx=e.path,us=e.own;
+let current=Math.min(Math.floor(t),events.length-1),live=events[current],pending=live.goal&&t<current+endRatio(live);
+const second=Math.min(e.end,e.seconds*u),frame=second/pitchAI.dt,ix=Math.min(e.frames.length-1,Math.floor(frame)),fr=e.frames[ix],nxt=e.frames[ix+1]||fr,
+ value=i=>fr.state[i]+(nxt.state[i]-fr.state[i])*(frame-ix);
+if(playing)booth.tick(e,k,e.seconds*u,!!replay,alt,$('route').selectedIndex>0);
+const won=done&&e.defender!==null;
+const focus=watch.selectedIndex<=0?(won?e.defender:fr.who):watch.selectedIndex-1;
+const move=e.moves[fr.move],passed=move&&move.beaten&&second>=move.beaten;
+feedback(e,fr,focus,move,passed,done,second,current);
+const moveText=move?(passed?'过掉'+nameOf(move.marker):second-move.at<.32?'虚晃':second-move.at<1.16?'变向拨球':'加速突破'):'';
+const action=done?result(e):moveText|| (fr.flight>=0?(e.kicks[fr.flight].shot?e.kicks[fr.flight].style:e.kicks[fr.flight].cross?'传中争顶':'传球'):us&&e.j>=6?'准备主罚':'带球');
+const key=[k,fr.stage,action,!!replay,current,pending,t===events.length].join('|');
+$('seek').value=Math.round(t*100);
+$('baggioWatch').textContent=watch.selectedIndex===9?'恢复跟球':'跟踪巴乔';
+let intent=pitchAI.roles[fr.state[focus*4+3]];
+if(focus===fr.who&&(fr.flight>=0||move))intent=action;
+if(won&&focus===e.defender)intent='防守成功';
+$('intent').textContent=(watch.selectedIndex<=0?nameOf(focus)+' · ':'')+intent;
+$('velocity').textContent=done?'回合结束':value(focus*4+2).toFixed(1)+' km/h';
+$('clock').textContent=(replay?'进球回放 · 0.5×　':'')+(drill?'第 '+(k+1)+' / 10 次':(!replay&&t===events.length?'90′ 终场':e.min+'′ · 第 '+(k+1)+' 回合'))+'　'+second.toFixed(1)+' s';
+if(key!==displayKey){
+ displayKey=key;
+ $('score').textContent=(live.a-(pending&&live.own?1:0))+' : '+(live.b-(pending&&!live.own?1:0));
+ $('replay').disabled=!replay&&recentGoal()<0;
+ $('replay').classList.toggle('active',!!replay);
+ $('replay').textContent=replay?'跳过慢放':'重看进球';
+ $('event').innerHTML='<b>'+tag(e)+'</b>　'+idx.slice(0,fr.stage+1).map((i,j)=>j===fr.stage?'<b>'+(us?names[i]:rm[i])+'</b>':us?names[i]:rm[i]).join(' · ')+'　<span style="color:'+(e.shot&&fr.flight>=0&&e.kicks[fr.flight].shot?'#ffa38d':'#89ebff')+'">'+action+'</span>';
+ document.querySelector('#log .on')?.classList.remove('on');$('log').children[k].classList.add('on')
+}
+let g=$('field').getContext('2d');g.save();g.scale(1,857/800);g.fillStyle='#0c4238';g.fillRect(0,0,1320,800);g.translate(60,40);for(let i=0;i<12;i++){g.fillStyle=i%2?'#105044':'#104b40';g.fillRect(i*100,0,100,720)}
+function circle(x,y,r,c,line){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill();if(line){g.strokeStyle=line;g.stroke()}}
+function line(a,b,c,w=2){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
+let white='#b6ead580';g.lineWidth=3;g.strokeStyle=white;g.strokeRect(0,0,1200,720);line([600,0],[600,720],white,3);circle(600,360,98,'transparent',white);circle(600,360,5,white);
+for(let x of [0,1200]){let d=x?-1:1;g.strokeRect(x,142,185*d,436);g.strokeRect(x,258,64*d,204);g.strokeRect(x,316,-27*d,88);circle(x+124*d,360,5,white);g.beginPath();g.arc(x+124*d,360,99,x?2.24:-.9,x?4.04:.9);g.stroke()}
+const world=(x,y)=>[x*1200/105,y*720/68];
+rendered=Array.from({length:22},(_,i)=>world(value(i*4),value(i*4+1)));
+const [x,y]=world(value(88),value(89));
+// Separate oversized shirt markers only on the display, never in the simulation.
+const carrierOrigin=rendered[fr.who].slice();
+for(let round=0;round<2;round++)for(let i=0;i<22;i++)for(let j=i+1;j<22;j++){
+ const a=rendered[i],b=rendered[j],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);
+ if(d>=39||d<.01)continue;
+ const scale=Math.min(8,(39-d)*.49)/d;
+ a[0]-=dx*scale;a[1]-=dy*scale;b[0]+=dx*scale;b[1]+=dy*scale
+}
+// Lift the numbered markers around the recorded instant of aerial contact.
+const cross=e.kicks.find(f=>f.cross&&f.step===f.ticks&&Math.abs(e.seconds*u-f.at-f.ticks*pitchAI.dt)<.34);
+if(cross){
+ const rise=1-((e.seconds*u-cross.at-cross.ticks*pitchAI.dt)/.34)**2;
+ for(const n of [(us?0:11)+cross.to,cross.claim??cross.clearance??cross.marker]){
+  const p=rendered[n];
+  if(!p||Math.hypot(p[0]-x,p[1]-y)>80)continue;
+  circle(p[0],p[1]+4,17,'#07181575');p[1]-=rise*11
+ }
+}
+const labelsPlaced=[];
+function label(n){
+ let [x,y]=rendered[n],text=nameOf(n),w=text.length*20;
+ let best=1e5,chosen;
+ for(let [dx,dy] of [[0,n<11?37:-36],[0,n<11?-36:37],[w/2+25,0],[-w/2-25,0],[0,60],[0,-60]]){
+  let cx=x+dx,cy=y+dy,s=Math.abs(dx)+Math.abs(dy);
+  if(cx-w/2< -57||cx+w/2>1257||cy< -24||cy>744)continue;
+  for(let [a,b] of rendered)if(Math.abs(cx-a)<w/2+21&&Math.abs(cy-b)<31)s+=500;
+  for(let [a,b,c] of labelsPlaced)if(Math.abs(cx-a)<(w+c)/2+4&&Math.abs(cy-b)<24)s+=320;
+  if(s<best){best=s;chosen=[cx,cy,w]}
+ }
+ if(!chosen||best>300&&focus!==n&&fr.who!==n)return;
+ labelsPlaced.push(chosen);
+ g.font='bold 20px sans-serif';g.lineWidth=5;g.strokeStyle='#10362f';g.strokeText(text,chosen[0],chosen[1]+7);g.fillStyle=n===focus?'#ffed8d':'#f4fffb';g.fillText(text,chosen[0],chosen[1]+7)
+}
+g.textAlign='center';
+rendered.forEach(([x,y],i)=>{
+ const mine=i<11,id=i%11;
+ g.lineWidth=3;
+ if(i===focus&&!(won&&i===e.defender))circle(x,y,26,'#ffe27021','#ffe270');
+ circle(x,y,18,mine?'#bcfa6f':'#f5f6ff',mine&&id===8?'#ffcd43':'#092820');
+ g.font='bold 21px sans-serif';g.fillStyle='#102030';g.fillText(mine?num[id]:rn[id],x,y+7)
+});
+label(focus);if(focus!==fr.who)label(fr.who);
+for(let i=0;i<22;i++)if(i!==focus&&i!==fr.who)label(i);
+if(won){
+ const pulse=flashPhase(e.seconds*u-e.end);
+ if(pulse>0){
+  const [dx,dy]=rendered[e.defender];
+  g.save();g.globalAlpha=pulse;g.shadowColor='#ff1919';g.shadowBlur=10;g.lineWidth=6;
+  circle(dx,dy,27+6*pulse,'#ff15151a','#ff2626');g.restore()
+ }
+}
+g.lineWidth=2.5;
+let bx=x,by=y;
+if(fr.flight<0){
+ const [cx,cy]=carrierOrigin,fx=x-cx,fy=y-cy,d=Math.hypot(fx,fy)||1;
+ const prior=e.kicks[fr.total-1],next=e.kicks[fr.total];
+ const received=prior?Math.max(0,second-prior.at-prior.ticks*pitchAI.dt):1;
+ const until=next?Math.max(0,next.at-second):1;
+ const offset=Math.min(21,Math.max(0,32-d))*Math.min(1,received/.38,until/.16);
+ const follow=Math.min(1,received/.38,until/.16);
+ bx+=fx/d*offset+(rendered[fr.who][0]-cx)*follow;
+ by+=fy/d*offset+(rendered[fr.who][1]-cy)*follow
+}
+// Centre pentagon, five outer black panels and white faces, radius 10 to 13.
+if(won){
+ const [px,py]=rendered[e.defender],ang=Math.atan2(by-py,bx-px);
+ const z=Math.min(1,Math.max(0,(e.seconds*u-e.end)/.13));
+ bx+=(px+29*Math.cos(ang)-bx)*z;by+=(py+29*Math.sin(ang)-by)*z
+}
+const view=ballView(fr,nxt,frame-ix,e.seconds*u-e.end);
+g.save();g.translate(bx+1,by+2);g.scale(1,800/857);
+g.globalAlpha=view.shadow;
+circle(0,0,14,'#06111399');g.restore();
+g.save();g.translate(bx,by-view.lift);g.scale(view.scale,view.scale*800/857);
+g.lineWidth=1.6;
+circle(0,0,13,'#fff','#10141b');
+g.rotate((us?1:-1)*(second*2.6+value(88)*.22+value(89)*.18));
+const point=(r,a)=>[Math.cos(a)*r,Math.sin(a)*r];
+function panel(points){
+ g.beginPath();g.moveTo(...points[0]);for(let p of points.slice(1))g.lineTo(...p);
+ g.closePath();g.fillStyle='#0c1019';g.fill()
+}
+const turn=Math.PI*2/5;
+panel(Array.from({length:5},(_,i)=>point(5.9,i*turn)));
+for(let j=0;j<5;j++){
+ let a=turn*j;
+ line(point(5.5,a),point(10,a),'#17202b',1.1);
+ panel([point(8.4,a),point(10.2,a-.39),point(12.95,a-.31),point(13,a),point(12.95,a+.31),point(10.2,a+.39)])
+}
+g.restore();
+if(done&&e.goal){
+ g.lineWidth=5;circle(x,y,24+8*Math.sin((u-endRatio(e))*60),'transparent','#ffe172');
+}
+if(replay||done&&e.goal){
+ let title=replay?'进球慢放   0.5×':(us?'星巴':'皇马')+'进球  ·  '+(us?names:rm)[idx.at(-1)];
+ g.fillStyle='#071622eb';g.fillRect(442,9,316,53);
+ g.textAlign='center';g.font='bold 26px sans-serif';g.fillStyle=replay?'#ffab8c':'#c0fb72';g.fillText(title,600,45)
+}
+g.restore()}
+$('play').onclick=()=>{if(!replay&&t>=events.length){booth.reset(true);t=0;}play(!playing)};$('prev').onclick=()=>{play(false);jump(Math.ceil(t-1)-.001<0?0:Math.floor(t)-1)};$('next').onclick=()=>{play(false);jump(Math.floor(t)+1)};$('run').onclick=()=>{play(false);const known=completed;jump(events.length);if(known)showReport()};$('seek').oninput=e=>{play(false);jump(e.target.value/100)};$('route').onchange=()=>{
+ if($('route').selectedIndex===12&&!chosenFinisher)$('finisher').selectedIndex=finishers.indexOf(10);
+ rebuild()
+};$('opp').onchange=update;$('again').onclick=()=>{seed++;$('route').selectedIndex=0;update();play(true)};inputs.forEach(e=>{e.oninput=()=>e.previousElementSibling.value=e.value;e.onchange=update});$('reset').onclick=()=>{inputs.forEach((e,i)=>{e.value=def[i];e.oninput()});update()};
+$('help').textContent='足球随离地高度放大，落地恢复原大小。草地上的影子标示球的水平位置。场上球员用个人属性与实时位置给射门、带球和传球打分。运动战起脚位置距球门中心至少 23 米计远射。单刀时门将可预判或出击，持球人通过假射、横拨、加速越过门将并保持球权才算成功。边路传中会考虑头球能力、跑位和防守空当。球下降到头部高度时判定争顶。传中争顶训练从左右两侧交替发球。终结训练每组 10 次，换球员会沿用同组起始条件，不保证每次选择同一动作。雷达与批量估算不包含这些新属性。巴乔在中场准备向前传球或边路拉开时斜插肋部，单防时优先尝试变向突破，遇到夹击时保留分球选择。看台声和解说可分别调节。英语男声按比赛进程选用预录解说，常见传接配合会用一句话串起两名球员。快进时优先播报关键结果。过人时持球人虚晃后向空当拨球，越过对手并保持控球才记为成功。完成抢断、拦截、封堵或扑救的球员会闪现两次红圈。球场回放使用规则型多智能体 AI，按 105 × 68 米建模。每 0.2 秒判断跑位、每 0.05 秒推进运动，按屏幕帧率插值。1× 下每个片段内 1 秒对应现实 1 秒，片段之间略过非关键时间。各人最高速度是按角色设定的估计值，短时冲刺有体能代价。点击球员跟踪速度与意图，点击空处恢复跟球。每次关键进攻在失去球权、射门或 20 秒后结束；专项路线是决策偏好，可能因防守而改线。单场得分由 22 名球员的模拟过程决定。下方雷达及 5,000 场对照沿用独立的简化概率模型，不能直接当作球场 AI 的胜率。' + '皇马进攻分为左路、中路和右路。模型设定维尼修斯首发时左路更容易形成射门，贝林厄姆与科纳特首发时中路防守更紧密。两套阵容都将星巴运动战射门转化率乘以 0.94，模拟库尔图瓦的扑救影响。本工具采用假设参数，未使用真实比赛训练或校准。每场抽取 60 次关键进攻，按防线、压迫和对手决定球权，再按路线权重、射门率、进球率逐步抽样。直塞和提速在高位防守身后收益较高，也会增加丢球；被断后对手下一回合更容易取得球权和射门。犯规机会简化为任意球与点球回合，批量模型设定转化率 8.6% 和 76%。巴乔不回防。雷达满刻度依次为每场 18 次射门、25% 射门得分率、100% 未被断率、100% 阻止射门率、100% 对方射门未进率、65% 运动战发起后射门率，超出封顶。原始指令与当前方案共用随机序列。新比赛会更换种子；专项训练固定路线、单独计分，统计面板始终显示混合打法。模型简化越位与身体对抗，未模拟完整赛程体能或换人，不能用于实际赛果预测。';
+function flashPhase(elapsed){
+ if(elapsed<0||elapsed>=1.08)return 0;
+ const local=elapsed%0.54;
+ return local>=.39?0:Math.min(1,local/.065,(.39-local)/.11)
+}
+function advance(ms){
+ if(replay){
+ const e=events[replay.k];
+ replay.u+=ms*.5/duration(e);
+ if(replay.u>=Math.min(.997,endRatio(e)+.5/e.seconds))exitReplay();else draw();
+ return
+ }
+ if(t>=events.length){jump(events.length);return}
+ const k=Math.floor(t),e=events[k],rate=parseFloat($('speed').value);
+ let step=ms*rate/duration(e);
+ // Reserve wall-clock time for both pulses even at maximum playback speed.
+ if(e.defender!==null){
+  let offset=k+endRatio(e)-t;
+  if(offset<=0)step=ms/duration(e);
+  else if(step>offset)step=offset+(step-offset)/rate
+ }
+ if(e.goal&&$('autoReplay').checked&&t+step>=k+1){
+ t=k+.99999;enterReplay(k,true)
+ }else jump(t+step)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){play(false);booth.stop()}});
+function frame(now){if(playing)advance(Math.min(140,now-last));last=now;requestAnimationFrame(frame)}
+function openDrill(){
+ const hash=window.location?.hash;
+ if(hash==='#toni'){
+  $('finisher').selectedIndex=finishers.indexOf(10);$('route').selectedIndex=12;
+  watch.selectedIndex=0;rebuild();$('field').scrollIntoView?.({block:'start'});return
+ }
+ if(hash==='#report'){
+  if($('route').selectedIndex!==0){$('route').selectedIndex=0;rebuild()}
+  $('run').onclick();return
+ }
+ if(hash!=='#baggio'&&hash!=='#bale'&&hash!=='#longball')return;
+ $('finisher').selectedIndex=hash==='#baggio'?0:1;
+ $('route').selectedIndex=hash==='#longball'?4:hash==='#baggio'?10:11;
+ watch.selectedIndex=0;rebuild();
+ $('field').scrollIntoView?.({block:'start'})
+}
+update();openDrill();window.addEventListener?.('hashchange',openDrill);requestAnimationFrame(frame)
+</script></html>
