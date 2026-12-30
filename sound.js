@@ -5,7 +5,7 @@ const matchAudio=(()=>{
  const state=byId('audioState'), button=byId('soundCheck'), signal=byId('signal');
  const pending=new Map(),cache=new Map();
  let context,out,analyser,data,lastSignal=0,probe=0,runId=0,timer=0;
- const tracks=['commentary','stands'];
+ const tracks=['analyst','stands','commentary'];
  const status=t=>state.textContent=t;
  function packed(name){
   return new Promise((resolve,reject)=>{
@@ -25,7 +25,7 @@ const matchAudio=(()=>{
  }
  async function read(name){
   if(location.protocol==='https:'||location.protocol==='http:'){
-   const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),12000);
+   const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),30000);
    try{
     const res=await fetch(name+'.mp3',{signal:abort.signal});
     if(!res.ok)throw Error('network');
@@ -44,7 +44,7 @@ const matchAudio=(()=>{
     return new Promise((ok,fail)=>context.decodeAudioData(buf,ok,fail))
    })();
    cache.set(name,work);
-   work.catch(()=>{cache.delete(name);status((name==='stands'?'看台声':'英语解说')+'加载失败，请检查文件后重试')})
+   work.catch(()=>{cache.delete(name);status((name==='stands'?'看台声':name==='analyst'?'女声点评':'男声解说')+'加载失败，请检查文件后重试')})
   }
   return cache.get(name)
  }
@@ -105,8 +105,9 @@ const matchAudio=(()=>{
    if(el.getAttribute('aria-pressed')==='false')el.click()
   }
   const stop=msg=>{if(id!==runId)return;booth.stop();status(msg)};
-  timer=setTimeout(()=>stop('加载超时，请检查音频文件后重试'),18000);
-  const results=await Promise.allSettled(tracks.map(load));
+  timer=setTimeout(()=>stop('加载超时，请检查音频文件后重试'),45000);
+  const duo=byId('duo').getAttribute('aria-pressed')==='true';
+  const results=await Promise.allSettled([duo?'analyst':'commentary','stands'].map(load));
   if(id!==runId)return;
   if(ctx.state!=='running'){stop('浏览器尚未允许声音，请再次点击试听');return}
   if(results.every(x=>x.status==='rejected')){stop('声音文件加载失败，请完整解压游戏后重试');return}
@@ -114,8 +115,9 @@ const matchAudio=(()=>{
   clearTimeout(timer);
   const start=performance.now();
   status(missing?missing+'加载失败，正在试听另一声道':'正在试听英语解说和看台声…');
-  booth.preview();stadium.resume(ctx);
-  timer=setTimeout(()=>stop(missing?missing+'加载失败，请重试':lastSignal>start?'检测到声音信号。若听不到，请检查标签页静音和音频输出设备。':'未检测到声音，请再次点击试听'),4800)
+  if(results[0].status==='fulfilled')booth.preview(results[0].value,duo);
+  if(results[1].status==='fulfilled')stadium.resume(ctx);
+  timer=setTimeout(()=>stop(missing?missing+'加载失败，请重试':lastSignal>start?'检测到声音信号。若听不到，请检查标签页静音和音频输出设备。':'未检测到声音，请再次点击试听'),duo?8200:4800)
  };
  return {load,begin,unlock,cancel,get output(){return out},get testing(){return !!probe}}
 })();
