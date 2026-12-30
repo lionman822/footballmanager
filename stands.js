@@ -3,7 +3,6 @@ const stadium=(()=>{
  const dial=document.getElementById('standsVolume'),key=document.getElementById('standsToggle');
  let on=true,live=false,ac,decoded,master,bed,base,loading=false,broken=false,ducked=false;
  let event=null,rep=false,prev=0,offset=0,started=0,lastSwell=-10,ring=new Set();
- let bytes=fetch('stands.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
  function level(){
   if(master)master.gain.setTargetAtTime(on?dial.value/100*(ducked?.69:1):0,ac.currentTime,ducked?.16:.45)
  }
@@ -18,8 +17,7 @@ const stadium=(()=>{
   if(!decoded){
    if(loading||broken)return;
    loading=true;
-   Promise.resolve(bytes).then(data=>{bytes=null;return data||fetch('stands.mp3').then(r=>r.arrayBuffer())})
-   .then(b=>ac.decodeAudioData(b)).then(b=>{decoded=b;run()})
+   matchAudio.load('stands').then(b=>{decoded=b;broken=false;key.textContent=on?'看台声 · 开':'看台声 · 关';run()})
    .catch(()=>{broken=true;key.textContent='看台声 · 重试'}).finally(()=>loading=false);
    return
   }
@@ -29,12 +27,12 @@ const stadium=(()=>{
  }
  key.onclick=()=>{
   on=broken||!on;broken=false;key.setAttribute('aria-pressed',String(on));key.textContent=on?'看台声 · 开':'看台声 · 关';
-  if(on)run();else relax()
+  if(on){if(live)matchAudio.unlock();run()}else relax()
  };
  function resume(context){
   if(!context)return;
-  live=true;ac=context;
-  if(!master){master=ac.createGain();master.gain.value=0;master.connect(ac.destination)}
+  live=true;ac=context;broken=false;
+  if(!master){master=ac.createGain();master.gain.value=0;master.connect(matchAudio.output)}
   run()
  }
  function burst(start,length,amount){

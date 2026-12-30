@@ -4,8 +4,6 @@ const booth=(()=>{
  let enabled=true,ctx,master,buffer,loading,source=null,busy=0,ending=null,serial=0;
  let lastE=null,isReplay=false,prev=-1,plans=[],failed=false,captionTimer,sourceEnd=0;
  const active=new Set();
- const fetchAudio=()=>fetch('commentary.mp3?v=9').then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()});
- let preload=fetchAudio().catch(()=>null);
  const memory=new Map(),used=new Set(),recentName=new Map();
  let lastRemark=-100,segmentCalls=0;
  const group=(...keys)=>keys.flatMap(k=>clipBank[k]||[]);
@@ -14,7 +12,7 @@ const booth=(()=>{
  const rate=()=>parseFloat(el('speed').value)||1;
  function status(text){sub.textContent=text;meter.classList.toggle('live',!!source)}
  function stop(voiceOnly=false){
-  if(!voiceOnly)stadium.stop();
+  if(!voiceOnly){stadium.stop();matchAudio.cancel()}
   clearTimeout(ending);clearTimeout(captionTimer);ending=null;
   for(let node of active){node.onended=null;try{node.stop()}catch{}}
   active.clear();source=null;
@@ -24,22 +22,20 @@ const booth=(()=>{
  function unlock(){
 
   try{
-   if(!ctx){
-    const AC=window.AudioContext||window.webkitAudioContext;
-    ctx=new AC();master=ctx.createGain();master.gain.value=volume.value/100;master.connect(ctx.destination)
+   ctx=matchAudio.unlock();
+   if(!master){
+    master=ctx.createGain();master.gain.value=volume.value/100;master.connect(matchAudio.output)
    }
-   if(ctx.state!=='running')ctx.resume().catch(()=>{failed=true;status('点击解说按钮启用声音')});
    if(enabled&&!loading&&!buffer){
     failed=false;status('正在载入英语现场解说…');
-    loading=Promise.resolve(preload).then(data=>{preload=null;return data||fetchAudio()})
-      .then(x=>ctx.decodeAudioData(x)).then(b=>{buffer=b;if(enabled)status('英语男声 · 已就绪')})
+    loading=matchAudio.load('commentary').then(b=>{buffer=b;if(enabled)status('英语男声 · 已就绪')})
       .catch(()=>{failed=true;status('加载失败，点击解说按钮重试')}).finally(()=>{loading=null})
    }
   }catch{failed=true;status('当前浏览器无法播放解说')}
  }
  function ready(){return enabled&&buffer&&ctx?.state==='running'}
  toggle.onclick=()=>{
-  if(!failed)enabled=!enabled;
+  enabled=failed||!enabled;
   toggle.textContent=enabled?'英语解说 · 开':'英语解说 · 关';toggle.setAttribute('aria-pressed',String(enabled));
   if(enabled){failed=false;unlock();if(buffer)status('英语男声 · 已就绪')}else stop(true)
  };
@@ -183,6 +179,16 @@ const booth=(()=>{
   ending=setTimeout(()=>say(line,4),Math.max(100,1000*(busy-ctx.currentTime+.12)))
  }
  function reset(newGame=false){stop();lastE=null;prev=-1;lastRemark=-100;if(newGame){used.clear();recentName.clear()}}
- function resume(){clearTimeout(ending);unlock();stadium.resume(ctx);if(!source&&enabled&&buffer)status('英语男声 · 现场解说')}
- return {tick,resume,stop,reset,finish}
+ function preview(){
+  unlock();
+  matchAudio.load('commentary').then(b=>{
+   if(!matchAudio.testing||!enabled||!master)return;
+   const [start,length,text]=clipBank.intro[0];
+   const n=ctx.createBufferSource();n.buffer=b;n.connect(master);source=n;active.add(n);status(text);
+   n.onended=()=>{active.delete(n);if(source===n){source=null;meter.classList.toggle('live',false)}};
+   n.start(ctx.currentTime+.2,start,length)
+  }).catch(()=>status('解说音频未能加载'))
+ }
+ function resume(){if(matchAudio.testing)stop();clearTimeout(ending);matchAudio.begin();unlock();stadium.resume(ctx);if(!source&&enabled&&buffer)status('英语男声 · 现场解说')}
+ return {tick,resume,stop,reset,finish,preview}
 })();

@@ -39,12 +39,16 @@ summary:before{content:"＋ ";color:var(--g)}details[open]>summary:before{conten
 .practice button.active{background:#c3f887;color:#132329}
 .practice select{max-width:100%}#totals{color:#9ebacb;font-size:12px;margin-top:6px}
 @media(max-width:600px){#choice{font-size:12px}#choice span{flex-basis:100%}.practice{gap:5px}.practice button,.practice select{font-size:12px;padding:5px 7px}}
-</style><link rel="stylesheet" href="report.css?v=11"><link rel="preload" href="commentary.mp3?v=9" as="fetch" crossorigin><main>
+#audioCheck{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding-top:9px;border-top:1px solid #294156;margin-top:8px}
+#signal{accent-color:#bbfa67;width:78px;height:10px}
+#audioState{flex:1 1 180px;font-size:14px;color:#b6cfe0}
+#soundCheck{background:#233f37;border-color:#76ae73}
+</style><link rel="stylesheet" href="report.css?v=11"><main>
 <header><div><em>SIMBA  /  TACTICS LAB</em><h1>星巴梦之队 vs 皇家马德里 2026</h1><small>马佐拉执教　｜　4-2-3-1　｜　快速反击　｜　22 人自主决策</small></div><nav><select id="xi" aria-label="皇马首发"><option>12 月 20 日 · 贝林厄姆首发</option><option>12 月 2 日 · 维尼修斯首发</option></select><select id="opp" aria-label="对手"><option>皇马 · 高位压迫 4-3-3</option><option>皇马 · 均衡防守 4-4-2</option><option>皇马 · 低位密防 5-4-1</option></select><button class="hot" id="again">模拟新比赛</button></nav></header>
 <section id="squad"><div class="row"><strong id="fixture"></strong><a id="source" target="_blank" rel="noopener">皇马官方首发</a></div><div id="lineup"></div><small>首发与号码来自官方名单。阵型、攻防路径与能力系数为模拟假设，可自由切换皇马打法。</small></section><div class="grid"><section><div class="row"><span><b>● 星巴</b>　<span id="score"></span>　<span class="pink">皇马 ●</span></span><small id="clock"></small><button class="hot" id="startTrial" style="font-size:13px;padding:4px 9px" hidden>开始训练</button></div>
 <canvas style="scroll-margin-top:60px" id="field" width="1320" height="857" aria-label="双方阵型、带球过人和防守回放"></canvas>
 <div id="choice"><strong id="think"></strong><span id="reason"></span></div>
-<div class="broadcast"><div class="row"><div class="soundGroup"><button id="voiceSwitch" aria-pressed="true">英语解说 · 开</button><span id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><label>解说音量<input id="volume" type="range" min="0" max="100" value="86"></label></div><div class="soundGroup"><button id="standsToggle" aria-pressed="true">看台声 · 开</button><label>球迷音量<input id="standsVolume" type="range" min="0" max="100" value="56"></label></div></div><div id="lineEN" lang="en">英语现场解说 · 点击播放收听</div></div>
+<div class="broadcast"><div class="row"><div class="soundGroup"><button id="voiceSwitch" aria-pressed="true">英语解说 · 开</button><span id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><label>解说音量<input id="volume" type="range" min="0" max="100" value="86"></label></div><div class="soundGroup"><button id="standsToggle" aria-pressed="true">看台声 · 开</button><label>球迷音量<input id="standsVolume" type="range" min="0" max="100" value="56"></label></div></div><div id="audioCheck"><button id="soundCheck">开启并试听</button><progress id="signal" aria-label="输出音量" max="100" value="0"></progress><span id="audioState" role="status">点击播放或试听，音量条显示实际音频信号</span></div><div id="lineEN" lang="en">英语现场解说 · 点击播放收听</div></div>
 <div class="row watch"><select id="watch" aria-label="跟踪球员"></select><span id="intent"></span><b id="velocity"></b></div>
 <div class="legend"><button id="baggioWatch">跟踪巴乔</button><button id="solo">一对一过人</button><span class="ind">红圈两闪 · 防守成功</span><label><input type="checkbox" id="autoReplay" checked>进球自动慢放</label></div>
 <div class="practice"><small>终结训练</small><select aria-label="选择训练球员" id="finisher"></select><button id="round">单刀对门将</button><button id="range">远射演练</button><button id="headers">传中争顶</button><button id="reshuffle">换一组</button><button id="full">返回全场</button></div>
@@ -60,7 +64,7 @@ summary:before{content:"＋ ";color:var(--g)}details[open]>summary:before{conten
 <div class="grid"><section><div class="row"><h2>战术推演 · 独立概率模型</h2><small>同一皇马 · 5,000 场 × 2 组</small></div><div id="stats"></div><p id="note"></p><hr><h2>同一套皇马首发 · 三种战术</h2><div id="compare"></div></section>
 <section><h2>进攻路线效率</h2><small>点击单练 · 表内数据来自批量估算</small><div id="eff"></div><p class="dim">每百次进球按该路线全部进攻计算，包含被断的回合。</p></section></div>
 <section><details><summary>模型假设、雷达刻度与使用边界</summary><p id="help"></p></details></section></main>
-<script src="report.js?v=12"></script><script src="clips.js?v=9"></script><script src="stands.js?v=9"></script><script src="booth.js?v=12"></script><script src="engine.js?v=12"></script><script>
+<script src="report.js?v=12"></script><script src="clips.js?v=9"></script><script src="sound.js?v=13"></script><script src="stands.js?v=13"></script><script src="booth.js?v=13"></script><script src="engine.js?v=12"></script><script>
 const $=id=>document.getElementById(id),names=['布冯','马尔蒂尼','范戴克','巴雷西','图拉姆','皮尔洛','坎特','贝尔','巴乔','奥利塞','托尼'],num=[1,3,4,6,15,21,13,11,10,7,9],titles=['左路闪击','巴乔分边','中路直塞','支点回做','右路传中','巴乔突进','前场任意球','点球'],def=[95,98,40,20,75,15],labels=['直塞频率','反击速度','防线高度','边卫前插','进攻宽度','前场逼抢'],fmt=x=>x.toFixed(2),pct=x=>(100*x).toFixed(1)+'%',cl=x=>Math.max(.01,Math.min(.99,x));
 $('sliders').innerHTML=labels.map((l,i)=>'<label>'+l+'<output>'+def[i]+'</output><input type="range" min="0" max="100" value="'+def[i]+'"></label>').join('');
 const inputs=[...document.querySelectorAll('#sliders input')];$('route').innerHTML=['全场 · 60 次关键进攻',...titles,'一对一过人','单刀对门将','远射演练','传中争顶'].map(x=>'<option>'+x+'</option>').join('');
